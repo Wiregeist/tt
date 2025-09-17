@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pumpfun RPG — Act IV</title>
+  <style>
+    html, body { margin:0; padding:0; background:#07090c; color:#eaeaea; font-family: monospace; }
+    #gameContainer { width: 1024px; height: 576px; margin: 0 auto; position: relative; }
+    .overlay { position:absolute; top:8px; left:50%; transform:translateX(-50%); width:1000px; display:flex; gap:8px; pointer-events:none; }
+    .panel { background: rgba(0,0,0,0.6); border:1px solid #333; padding:8px; pointer-events:auto; }
+    #gearPanel { width: 260px; }
+    #statsPanel { flex:1; text-align:center; }
+    #skillsPanel { width: 260px; }
+    .slot { display:flex; align-items:center; gap:6px; margin:6px 0; }
+    .bar { height: 8px; background:#222; border:1px solid #444; margin-top:4px; }
+    .fill { height: 100%; background:#3cc24a; width: 0%; }
+    #buttonRow { position:absolute; top:56px; left:50%; transform:translateX(-50%); display:flex; gap:8px; pointer-events:auto; }
+    button { background:#111; color:#eee; border:1px solid #444; padding:6px 10px; cursor:pointer; }
+    button:hover { background:#1a1a1a; }
+    #saveLoad { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); display:flex; gap:8px; }
+  </style>
+</head>
+<body>
+  <div id="gameContainer"></div>
+  <div class="overlay">
+    <div class="panel" id="gearPanel">
+      <div><b>Gear</b></div>
+      <div class="slot">Weapon: <span id="slotWeapon">None</span></div>
+      <div class="slot">Helm: <span id="slotHelm">None</span></div>
+      <div class="slot">Cloak: <span id="slotCloak">None</span></div>
+      <div style="margin-top:8px;"><b>Stats</b></div>
+      <div id="statLines"></div>
+      <div class="bar"><div id="expFill" class="fill"></div></div>
+    </div>
+    <div class="panel" id="statsPanel">Loading…</div>
+    <div class="panel" id="skillsPanel">
+      <div><b>Skills</b></div>
+      <div id="skillLines"></div>
+    </div>
+  </div>
+  <div id="buttonRow">
+    <button onclick="openCodex()">Codex</button>
+    <button onclick="openInv()">Inventory</button>
+    <button onclick="openAch()">Achievements</button>
+    <button onclick="openSettings()">Settings</button>
+    <button onclick="toggleFullscreen()">Fullscreen</button>
+  </div>
+  <div id="saveLoad">
+    <button onclick="saveSlot(1)">Save 1</button>
+    <button onclick="saveSlot(2)">Save 2</button>
+    <button onclick="saveSlot(3)">Save 3</button>
+    <button onclick="loadSlot(1)">Load 1</button>
+    <button onclick="loadSlot(2)">Load 2</button>
+    <button onclick="loadSlot(3)">Load 3</button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
